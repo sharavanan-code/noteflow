@@ -1,0 +1,26 @@
+.dark .ql-toolbar {
+  background: #334155;
+  border-color: #475569;
+}
+
+.dark .ql-container {
+  background: #1e293b;
+  color: white;
+  border-color: #475569;
+}
+
+.dark .ql-editor {
+  color: white;
+}
+
+.dark .ql-picker-label {
+  color: white !important;
+}
+
+.dark .ql-stroke {
+  stroke: white !important;
+}
+
+.dark .ql-fill {
+  fill: white !important;
+}

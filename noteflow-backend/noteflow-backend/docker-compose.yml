@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: noteflow-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: $1DOLLARs$
+      MYSQL_DATABASE: noteflow
+    ports:
+
+        - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    image: noteflow-backend:latest
+    container_name: noteflow-backend
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/noteflow
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: $1DOLLARs$
+
+volumes:
+  mysql_data:
